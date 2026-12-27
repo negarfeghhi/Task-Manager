@@ -14,12 +14,13 @@ const selected = document.getElementById("selected");
 
   addTaskBtn.addEventListener('click',()=>{
     const taskObj = generateTask();
+    if (!taskObj) return;
     showToDoTasks(taskObj);
     selected.classList.add("hidden");
     hideTgs.classList.remove("hidden");
     tagsBox.classList.add("hidden");
-    chooseTagDowntBtn.classList.toggle("hidden");
-    chooseTagRightBtn.classList.toggle("hidden");
+    chooseTagDowntBtn.classList.add("hidden");
+    chooseTagRightBtn.classList.remove("hidden");
     updateTaskCounter(false);
     updateTaskCounter(true);
   })

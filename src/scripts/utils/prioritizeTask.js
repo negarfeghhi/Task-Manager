@@ -28,7 +28,9 @@ export function prioritizingTags(priority, container, newTodo) {
       }
       break;
     }
+    // low priority and untagged tasks go to the end
     case "پایین":
+    default:
       container.appendChild(newTodo);
       break;
   }

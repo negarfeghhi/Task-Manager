@@ -20,7 +20,7 @@ const tagStyles = {
 
 export function applyTagStyle(tagName, tag, color) {
 
-    if (!tagName && !tagStyles[tagName]) return
+    if (!tagStyles[tagName]) return
 
     const { tagBg, tagText, colorBg } = tagStyles[tagName]
 

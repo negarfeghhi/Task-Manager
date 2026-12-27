@@ -28,7 +28,7 @@ if (taskArray.length) {
 
 taskTags.forEach((tag) =>
     tag.addEventListener("click", (e) => {
-        mainTag = e.target.textContent.trim("");
+        mainTag = e.currentTarget.textContent.trim();
         hideTgs.classList.add("hidden");
         tagsBox.classList.add("hidden");
 
@@ -42,8 +42,14 @@ export function generateTask() {
     const taskTitle = document.getElementById("taskTitle-inp");
     const taskDesc = document.getElementById("taskDesc-inp");
 
-    let title = taskTitle.value;
-    let desc = taskDesc.value;
+    const title = taskTitle.value.trim();
+    const desc = taskDesc.value.trim();
+
+    // a task needs a title
+    if (!title) {
+        taskTitle.focus();
+        return null;
+    }
 
     let newTaskObj = {
         id: Date.now(),
@@ -137,7 +143,10 @@ export function showToDoTasks(task) {
         updateTaskCounter(false);
         updateTaskCounter(true);
         saveTasksToLocal(taskArray);
-        
+
+        if (taskArray.length === 0) {
+            mainImageWhenNoTask?.classList.remove("hidden");
+        }
     });
 
     // Click on Edit
@@ -170,15 +179,12 @@ export function showToDoTasks(task) {
             newEditTemplate.querySelector("#editTitle-inp").value;
         newTodo.querySelector("#newTask-desc").textContent =
             newEditTemplate.querySelector("#editDesc-inp").value;
-        newTodo.querySelector("#newTask-tag").textContent = task.mainTag;
        const editedObj = taskArray.find(tsk => tsk.id === task.id)
        if(editedObj){
         editedObj.title = newEditTemplate.querySelector("#editTitle-inp").value;
         editedObj.desc = newEditTemplate.querySelector("#editDesc-inp").value;
-        editedObj.tagTitle = task.mainTag
        }
-        saveTasksToLocal(taskArray)
-        saveTasksToLocal(taskArray)
+        saveTasksToLocal(taskArray);
         newEditTemplate.remove();
     });
     title.textContent = task.title;
