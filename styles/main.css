@@ -27,6 +27,8 @@
   /* primary colors */
 
   --color-primary: #2c7ef8;
+  --primary: var(--color-primary);
+  --white: #ffffff;
   --color-primary-light: #ebf3fe;
   --color-primary-hover-light: #075cd9;
   --color-on-primary-light: #ffffff;
